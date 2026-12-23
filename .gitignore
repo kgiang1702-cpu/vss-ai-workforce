@@ -1,0 +1,6 @@
+# Local member profile (personal Zalo tone, local paths, personal add-on skills)
+local_profile.md
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

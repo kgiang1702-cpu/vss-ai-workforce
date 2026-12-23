@@ -1,15 +1,18 @@
-# KẾT NỐI TASK SKILLS THỰC THI (PLUG-AND-PLAY)
+# DANH MỤC TÍCH HỢP TASK SKILLS (`task-skills/`)
 
-Các Task Skills chuyên biệt dưới đây kết nối trực tiếp với 3 Nhân sự AI trong `vss-ai-workforce`:
+> **Kiến trúc Monorepo chuẩn**: Toàn bộ các Skill chi tiết sau khi train xong đều có thể đặt trực tiếp vào đúng thư mục con trong `task-skills/` của repo này (hoặc liên kết qua GitHub Private). **Tuyệt đối không hardcode đường dẫn ổ `D:\` cục bộ** để mọi máy (Windows / macOS — GIANG, LINH, XUÂN) dùng chung 100%.
 
-| Nhóm sở hữu | Tên Task Skill | Repo / Nguồn | Công dụng |
-| :--- | :--- | :--- | :--- |
-| **Nhóm 1 — R&D** | `vss-hssp` | `github.com/kgiang1702-cpu/vss-hssp` | Tạo Hồ sơ sản phẩm (HSSP) + chỉnh ảnh fitting + bảng size XS–XL |
-| **Nhóm 1 — R&D** | `update-hssp` | `D:\...\CODE\SKILL\update-hssp` | Quy trình `DONE HSSP <SKU>`: xuất PDF Canva, dán link `TỔNG QUAN MẪU`, gửi Lark `VSS LABEL 2026` |
-| **Nhóm 1 — R&D** | `techpack` | `D:\...\CODE\SKILL\techpack` | Dựng callout thông số đo Techpack (áo sáng → đỏ, áo tối → vàng) |
-| **Nhóm 2 — Sản Xuất** | `qlsx-task-sync` | `D:\...\CODE\SKILL\qlsx-task-sync` | Đọc `QLSX CHUNG - ĐƠN ĐẶT`, phân loại Mẫu Mới vs Restock, tick `LÊN CHUYỀN` |
-| **Nhóm 2 — Sản Xuất** | `pdf-ke-hoach-uu-tien-sx` | `D:\...\CODE\SKILL\pdf-ke-hoach-uu-tien-sx` | Xuất PDF 1 trang A4 Kế hoạch ưu tiên chuyền & lịch giao hàng gửi xưởng |
-| **Nhóm 3 — Hình Ảnh** | `vss-thong-tin-mo-ta-san` | `github.com/kgiang1702-cpu/vss-thong-tin-mo-ta-san` | Trọn bộ 7 module Thông tin mô tả sàn (Cắt PNG, Biến thể, Combo, Bảng size, Mô tả 1/3/4, Bìa chính AI + Model 3x4, Bìa phụ) |
-| **Quản trị chung** | `update-ai-training-tracker` | `D:\...\CODE\SKILL\update-ai-training-tracker` | Cập nhật Master HTML `AI Training Tracker` trên Google Drive (F5 xem ngay) |
-| **Quản trị chung** | `review` · `lite` | `D:\...\CODE\SKILL\` | Menu duyệt sau task `/review` & chế độ tiết kiệm quota `<5%` `/lite` |
-| **Local Add-on (Riêng GIANG)** | `task-ca-nhan-auto-tick` | Cục bộ trên máy GIANG *(không đóng gói chung team)* | Theo dõi & tick tiến độ đầu việc Agent Intern trên sheet `TASK CÁ NHÂN` |
+| Nhóm sở hữu | Thư mục tích hợp trong Repo | Tên Task Skill | Repo GitHub (nếu tách riêng) | Trạng thái | Công dụng chính |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **Nhóm 1 — R&D** | `task-skills/rd/vss-hssp/` | `vss-hssp` | `kgiang1702-cpu/vss-hssp` | Đang hoàn thiện | Tạo HSSP + chỉnh ảnh fitting + bảng size XS–XL |
+| **Nhóm 1 — R&D** | `task-skills/rd/update-hssp/` | `update-hssp` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | `DONE HSSP <SKU>`: xuất PDF Canva, dán link Sheet, gửi Lark `VSS LABEL 2026` |
+| **Nhóm 1 — R&D** | `task-skills/rd/techpack/` | `techpack` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | Callout thông số đo Techpack (áo sáng → đỏ, áo tối → vàng) |
+| **Nhóm 1 — R&D** | `task-skills/rd/packaging-labeling/` | `vss-packaging-labeling-ai` | *(Đang train)* | Chờ train | Quy cách đóng gói, gắn nhãn & tự cấp ký tự xưởng (`05` → `06`, `07`...) |
+| **Nhóm 2 — Sản Xuất** | `task-skills/production/qlsx-task-sync/` | `qlsx-task-sync` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | Đọc `QLSX CHUNG - ĐƠN ĐẶT`, phân biệt Mẫu Mới vs Restock, tick `LÊN CHUYỀN` |
+| **Nhóm 2 — Sản Xuất** | `task-skills/production/pdf-ke-hoach-uu-tien-sx/` | `pdf-ke-hoach-uu-tien-sx` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | Xuất PDF 1 trang A4 Kế hoạch ưu tiên chuyền gửi xưởng |
+| **Nhóm 2 — Sản Xuất** | `task-skills/production/fabric-order-deposit/` | `vss-fabric-order-deposit` | *(Đang train)* | Chờ train | Tính tiền đặt cọc vải & đơn hàng, tự tạo tab SKU trong `BẢNG TÍNH TIỀN CỌC ĐƠN+ VẢI` |
+| **Nhóm 3 — Hình Ảnh** | `task-skills/visual/vss-thong-tin-mo-ta-san/` | `vss-thong-tin-mo-ta-san` | `kgiang1702-cpu/vss-thong-tin-mo-ta-san` | Hoàn thiện (v1.6) | Trọn bộ 7 module Thông tin mô tả sàn (PNG, Biến thể, Combo, Bảng size, Mô tả 1/3/4, Bìa AI + Model) |
+| **Quản trị chung** | `task-skills/shared/update-ai-training-tracker/` | `update-ai-training-tracker` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | Cập nhật Master HTML `AI Training Tracker` trên Google Drive (F5 xem ngay) |
+| **Quản trị chung** | `task-skills/shared/review/` · `lite/` | `review`, `lite` | *(Sẽ gộp vào Monorepo)* | Hoàn thiện | Menu duyệt `/review` & chế độ tiết kiệm quota `<5%` `/lite` |
+
+> **Lưu ý Skill phụ cục bộ (không đưa vào Repo chung)**: `task-ca-nhan-auto-tick` (`TASK CÁ NHÂN`) là add-on riêng trên máy GIANG để theo dõi tiến độ Agent Intern giai đoạn đầu.
